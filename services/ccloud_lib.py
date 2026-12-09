@@ -1032,3 +1032,16 @@ def pop_schema_registry_params_from_config(conf):
     conf.pop("basic.auth.credentials.source", None)
 
     return conf
+# Fields in the v2 document event schema
+revision_fields = [
+    {"name": "event_type", "type": "string"},
+    {"name": "doc_id", "type": "string"},
+    {"name": "source_revision", "type": "long"},
+    {"name": "embedding_model_version", "type": ["null", "string"], "default": None},
+    {"name": "manifest_ref", "type": ["null", "string"], "default": None},
+    {"name": "manifest_hash", "type": ["null", "string"], "default": None},
+    {"name": "chunk_id", "type": ["null", "string"], "default": None},
+    {"name": "content_hash", "type": ["null", "string"], "default": None},
+    {"name": "page", "type": ["null", "int"], "default": None},
+    {"name": "text", "type": ["null", "string"], "default": None},
+]

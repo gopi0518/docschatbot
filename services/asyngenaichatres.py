@@ -135,7 +135,7 @@ if __name__ == "__main__":
                      # answer, sources = perform_question_answering(question)
                      # print(f"Question: {question}")
                      print("Answer:", answer,"funds_details:",funds_details)
-                     sio.emit("data",{"answer":answer,"funds_details":funds_details,"reqid":reqid})
+                     sio.emit("data",{"reqid":reqid,"status":status,answer":answer,"funds_details":funds_details,"reqid":reqid})
                      # publish_chatbotres(chatbotreq_object.query,chatbotreq_object.loginname,chatbotreq_object.context,chatbotreq_object.session_id,answer)
                      # print("Source Documents:", sources)
                      # produce data back

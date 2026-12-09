@@ -155,6 +155,36 @@ def publish_chatbotres(query,userid,reqid,context,session_id,answer):
            chatbotresfinalproducer.flush()
     except Exception as e:
         print("An error occured:", e)
+def eligible_documents(candidates, principal, ledger, manifest_store):
+    admitted = []
+    for doc_id, hits in group_versioned_hits(candidates).items():
+        try:
+            record = ledger.read_linearizable(doc_id)
+            if (
+                record is None
+                or record.deleted
+                or not record.active_available
+                or record.active_revision != record.highest_revision
+                or not is_entitled(principal, record)
+            ):
+                continue
+
+            manifest = manifest_store.load_verified(
+                record.active_manifest_ref, record.active_manifest_hash
+            )
+        except (LedgerUnavailable, ManifestUnavailable, ManifestIntegrityError):
+            continue
+
+        admitted.extend(
+            hit for hit in hits
+            if hit.metadata["source_revision"] == record.active_revision
+            and manifest.matches(
+                chunk_id=hit.metadata["chunk_id"],
+                content_hash=sha256(hit.page_content.encode("utf-8")).hexdigest(),
+                model_version=hit.metadata["embedding_model_version"],
+            )
+        )
+    return admitted
 def perform_question_answering(query):
     """
     This function uses a retriever and a language model to answer a query based on the context from documents.
