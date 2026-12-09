@@ -18,7 +18,7 @@ This experience typically includes the following features:
 2. **AI-Powered Interaction**: The portal is integrated with a generative AI model (like GPT) that can read, understand, and interact with the content of the documents. Users can ask the chatbot questions related to the document, request summaries, seek clarifications, or ask for specific sections or details. The AI can generate responses based on the content of the documents.
    
    Data Inference flow:
-![Data Inference flow](img/DataInference.jpeg)
+![Data Inference flow](img/DataInference_with_etcd.png)
 
    * Users submits query through chatbot prompt, python microservice receives request on HTTP and generate an event to Confluent topic.
    * Python-Kafka consumer receives chatbot request, query vector store (Elastic) using vector search and pass the information to OpenAI to get an answer.
