@@ -6,7 +6,7 @@ This experience typically includes the following features:
 
 1. **Data augmentation**:
    
-![Data Augmentation flow](img/DataAugmentation.jpeg)
+![Data Augmentation flow](img/DataAugmentation_with_etcd.png)
    
    * Users upload financial or account summary documents in PDF format.
    * The platform processes these documents by splitting them into individual pages and publishing each page's content, along with relevant metadata, to a Confluent Kafka topic.
