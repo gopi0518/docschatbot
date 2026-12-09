@@ -84,6 +84,7 @@ def create_vector_search():
         embedding=embeddings,
         es_user="elastic",
         es_password=ELASTIC_CLOUD_PASSWORD,
+        refresh=wait_for,
     )
     return elastic_vector_search
 message_count = 0
